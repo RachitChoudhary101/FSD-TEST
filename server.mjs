@@ -1,9 +1,5 @@
-// College Website Server
-// Using Node.js HTTP module with ES6 import syntax
-
 import http from 'http';
 
-// simple style used on every page
 const style = `
   <style>
     body {
@@ -62,7 +58,6 @@ const navbar = `
 
 const server = http.createServer((req, res) => {
 
-  // route: /
   if (req.url === '/') {
     res.writeHead(200, { 'Content-Type': 'text/html' });
     res.end(`
@@ -75,7 +70,6 @@ const server = http.createServer((req, res) => {
     `);
   }
 
-  // route: /home
   else if (req.url === '/home') {
     res.writeHead(200, { 'Content-Type': 'text/html' });
     res.end(`
@@ -88,7 +82,6 @@ const server = http.createServer((req, res) => {
     `);
   }
 
-  // route: /about
   else if (req.url === '/about') {
     res.writeHead(200, { 'Content-Type': 'text/html' });
     res.end(`
@@ -101,7 +94,6 @@ const server = http.createServer((req, res) => {
     `);
   }
 
-  // any other route -> 404
   else {
     res.writeHead(404, { 'Content-Type': 'text/html' });
     res.end(`
@@ -117,7 +109,6 @@ const server = http.createServer((req, res) => {
 
 });
 
-// run server on port 3000
 server.listen(3000, () => {
   console.log('Server running at http://localhost:3000');
 });
